@@ -1,4 +1,10 @@
-import { getSvgSize, parseSvgLength, svgSizeNeedsDpi } from "@/_lib/svg-size";
+import {
+  getSvgSize,
+  guessSvgDpi,
+  knownSvgDpi,
+  parseSvgLength,
+  svgSizeNeedsDpi,
+} from "@/_lib/svg-size";
 
 // US Letter: 8.5in x 11in = 816 x 1056 CSS px.
 const LETTER = { width: 816, height: 1056 };
@@ -76,4 +82,55 @@ test("returns null without enough information", () => {
   expect(
     getSvgSize({ width: "100%", height: "100%", viewBox: null }, 72),
   ).toBeNull();
+});
+
+function createSvgElement(attrs: Record<string, string>): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [key, value] of Object.entries(attrs)) {
+    svg.setAttribute(key, value);
+  }
+  return svg;
+}
+
+test("knownSvgDpi detects Inkscape and Sodipodi namespaces as 96 DPI", () => {
+  expect(
+    knownSvgDpi(
+      createSvgElement({
+        "xmlns:inkscape": "http://www.inkscape.org/namespaces/inkscape",
+      }),
+    ),
+  ).toBe(96);
+  expect(
+    knownSvgDpi(
+      createSvgElement({
+        "xmlns:sodipodi": "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd",
+      }),
+    ),
+  ).toBe(96);
+  expect(
+    knownSvgDpi(
+      createSvgElement({
+        "xmlns:serif": "http://www.serif.com/",
+      }),
+    ),
+  ).toBeNull();
+  expect(knownSvgDpi(createSvgElement({}))).toBeNull();
+});
+
+test("guessSvgDpi guesses 72 for Affinity and 96 otherwise", () => {
+  expect(
+    guessSvgDpi(
+      createSvgElement({
+        "xmlns:serif": "http://www.serif.com/",
+      }),
+    ),
+  ).toBe(72);
+  expect(
+    guessSvgDpi(
+      createSvgElement({
+        "xmlns:serif": "https://www.affinity.studio/",
+      }),
+    ),
+  ).toBe(72);
+  expect(guessSvgDpi(createSvgElement({}))).toBe(96);
 });

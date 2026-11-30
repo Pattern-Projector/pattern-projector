@@ -284,14 +284,14 @@ export default function Page() {
 
   // SVG DPI: use the value saved for this file. Otherwise show the viewer's
   // guess and ask the user to confirm it.
-  function handleSvgDpiDetected(guessedDpi: number | null) {
-    if (guessedDpi === null) {
+  function handleSvgDpiDetected(dpi: number | null, confident: boolean) {
+    if (dpi === null) {
       setSvgDpi(null);
       return;
     }
     const saved = Number(file && localStorage.getItem(`svgDpi:${file.name}`));
-    setSvgDpi(saved || guessedDpi);
-    setSvgDpiPromptOpen(!saved);
+    setSvgDpi(saved || dpi);
+    setSvgDpiPromptOpen(!saved && !confident);
   }
 
   function handleSvgDpiChange(dpi: number) {

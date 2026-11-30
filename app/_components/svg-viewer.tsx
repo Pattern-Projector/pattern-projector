@@ -6,6 +6,7 @@ import {
   applySvgSize,
   getOriginalSvgSizeAttributes,
   guessSvgDpi,
+  knownSvgDpi,
   svgSizeNeedsDpi,
 } from "@/_lib/svg-size";
 import {
@@ -45,7 +46,7 @@ export default function SvgViewer({
   /** DPI for SVGs whose size has no units; null when the file states real units. */
   svgDpi: number | null;
   /** Called on load with a DPI guess, or null when the file doesn't need one. */
-  onSvgDpiDetected: (guessedDpi: number | null) => void;
+  onSvgDpiDetected: (dpi: number | null, confident: boolean) => void;
 }) {
   const objectRef = useRef<HTMLObjectElement>(null);
 
@@ -103,11 +104,11 @@ export default function SvgViewer({
           setFileLoadStatus(LoadStatusEnum.FAILED);
           return;
         }
-        const guessedDpi = svgSizeNeedsDpi(getOriginalSvgSizeAttributes(svg))
-          ? guessSvgDpi(svg)
-          : null;
-        applySvgSize(svg, guessedDpi ?? STANDARD_DPI);
-        onSvgDpiDetected(guessedDpi);
+        const needsDpi = svgSizeNeedsDpi(getOriginalSvgSizeAttributes(svg));
+        const known = knownSvgDpi(svg);
+        const dpi = needsDpi ? known ?? guessSvgDpi(svg) : null;
+        applySvgSize(svg, dpi ?? STANDARD_DPI);
+        onSvgDpiDetected(dpi, known !== null);
         svg.setAttribute("style", imageStyle);
         setFileLoadStatus(LoadStatusEnum.SUCCESS);
         setLayoutWidth(svg.width.baseVal.value * patternScale);
