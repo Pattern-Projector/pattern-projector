@@ -75,10 +75,27 @@ export function svgSizeNeedsDpi(attrs: SvgSizeAttributes): boolean {
 
 /** Best guess at the DPI an SVG was exported at. */
 export function guessSvgDpi(svg: SVGSVGElement): number {
-  const fromAffinity = Array.from(svg.attributes).some((a) =>
-    /^https?:\/\/www\.serif\.com\/?$/.test(a.value),
+  const fromAffinity = hasNamespace(
+    svg,
+    /^https?:\/\/www\.(serif\.com|affinity\.studio)\/?$/,
   );
   return fromAffinity ? AFFINITY_DPI : STANDARD_DPI;
+}
+
+function hasNamespace(svg: SVGSVGElement, pattern: RegExp): boolean {
+  return Array.from(svg.attributes).some((a) => pattern.test(a.value));
+}
+
+/**
+ * The DPI when it is known for certain, else null. Inkscape always writes
+ * unitless sizes in CSS pixels (96 per inch), so it never needs asking.
+ */
+export function knownSvgDpi(svg: SVGSVGElement): number | null {
+  const fromInkscape = hasNamespace(
+    svg,
+    /^https?:\/\/(www\.inkscape\.org|sodipodi\.sourceforge\.net)\//,
+  );
+  return fromInkscape ? STANDARD_DPI : null;
 }
 
 /**
