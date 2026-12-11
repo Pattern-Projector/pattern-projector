@@ -303,7 +303,7 @@ export default function Header({
     const mailReadDate = localStorage.getItem("mailRead");
     if (mailReadDate) {
       const mailReadTime = parseInt(mailReadDate);
-      const lastReleaseDate = new Date("2025-04-22").getTime();
+      const lastReleaseDate = new Date("2026-12-11").getTime();
       // If mail was read after the last release date, style mail as read.
       if (mailReadTime > lastReleaseDate) {
         mailRead.current = true;

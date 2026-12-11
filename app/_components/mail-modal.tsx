@@ -7,7 +7,6 @@ import { Dispatch, SetStateAction } from "react";
 import { ModalText } from "./modal/modal-text";
 import ModalContent from "./modal/modal-content";
 import { Link } from "navigation";
-import ModalFigure from "./modal/modal-figure";
 import { ButtonStyle } from "./theme/styles";
 import { ModalList } from "./modal/modal-list";
 
@@ -29,129 +28,105 @@ export default function MailModal({
         <ModalTitle>{t("title")}</ModalTitle>
         <ModalContent>
           <ModalText>
-            Hi! I’m Courtney Pattison, a longtime sewist and stay-at-home mom. I
-            created Pattern Projector to make sewing with a projector easier—for
-            myself and for anyone else who finds taping paper patterns a pain.
-            It’s now a free tool used by thousands of people, and I’m always
-            working to make it better.
+            Hi sewing friends, it’s Courtney! Since April I’ve been rebuilding
+            Pattern Projector from scratch, and the alpha is ready for you to
+            try.
           </ModalText>
 
           <ModalText>
-            I’ve just released an update with some highly requested features:
+            It started when a community member showed me some amazing features
+            they’d built, and I couldn’t fit them into the old code no matter
+            how hard I tried. So I started over. The version you’re using now
+            isn’t going anywhere, so there’s no pressure to switch.
           </ModalText>
+
+          <ModalText>Here’s where to find the new one:</ModalText>
+          <ModalList>
+            <li>
+              <Link
+                className={linkClass}
+                href="https://app.patternprojector.com"
+              >
+                Web app
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={linkClass}
+                href="https://testflight.apple.com/join/pJ4UQvfn"
+              >
+                iPhone and iPad on TestFlight
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={linkClass}
+                href="https://groups.google.com/g/pattern-projector-android-testers"
+              >
+                Android testers group
+              </Link>{" "}
+              (join to get access, and the download instructions are inside)
+            </li>
+          </ModalList>
+
+          <ModalText>A few things I’m most excited about:</ModalText>
           <ModalList>
             <ul className="list-disc list-inside">
+              <li>Auto stitch, to put multi-page PDFs together for you</li>
               <li>
-                <strong>Scale menu</strong> to change pattern scale directly
+                Auto layout, to find your pieces and place them on your fabric
+                so you can see how much you need
               </li>
               <li>
-                New <strong>side menu</strong> for Stitch, Layers, and Scale
-              </li>
-              <li>
-                <strong>&quot;Open With Pattern Projector&quot;</strong> for
-                PDFs on desktop
-              </li>
-              <li>
-                Support for <strong>SVG files</strong> with layer visibility
-              </li>
-              <li>Improved stitching tools: +/- page ranges, column order</li>
-              <li>
-                Lots of <strong>bug fixes</strong> and interface improvements
+                Alterations like slash and spread, lengthening, and bust
+                adjustments
               </li>
             </ul>
           </ModalList>
 
           <ModalText>
-            I also made a full <strong>walkthrough video</strong> with chapters
-            so you can jump to what’s most relevant:
+            There’s plenty more, like turning a photo of a paper pattern into a
+            clean digital file, overlaying patterns, mirroring along the fold, a
+            pen tool, and extending your display for your projector’s full
+            resolution. My{" "}
+            <Link
+              className={linkClass}
+              href="https://www.youtube.com/watch?v=ZDnQa2_D1-4"
+            >
+              YouTube tutorial
+            </Link>{" "}
+            covers it all. It’s a bit rambly, so I put the important parts
+            first. If you only project and don’t edit, the first 10 minutes is
+            plenty.
           </ModalText>
-          <ModalList>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=0"
-              >
-                00:00 – Intro
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=20"
-              >
-                00:20 – How to Install Pattern Projector
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=46"
-              >
-                00:46 – Calibrating Your Projector
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=295"
-              >
-                04:55 – Stitching Together a PDF Pattern: Example 1
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=453"
-              >
-                07:33 – Tools to Make Projecting Easier
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=709"
-              >
-                11:49 – Using the Line Tool
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=866"
-              >
-                14:26 – Stitching Together a PDF Pattern: Example 2
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=987"
-              >
-                16:27 – Lengthen/Shorten Patterns
-              </Link>
-            </li>
-            <li>
-              <Link
-                className={linkClass}
-                href="https://youtu.be/TH8tY9BoxfM?t=1070"
-              >
-                17:50 – Final Tips + Outro
-              </Link>
-            </li>
-          </ModalList>
 
           <ModalText>
-            I forgot to mention the new <strong>&quot;Open With&quot;</strong>{" "}
-            feature in the video, but here’s a screenshot:
+            It’s still an alpha, so please double-check the scale of your
+            pattern and don’t cut into your good fabric yet. If you’re brand new
+            to projector sewing, this version is the best place to start.
           </ModalText>
-          <ModalFigure
-            src="/open-with.png"
-            caption="New 'Open With Pattern Projector' option on desktop"
-          />
 
           <ModalText>
-            Pattern Projector is free and always will be. If it’s been useful to
-            you, you can support future updates by:
+            If something breaks, please tell me! You can email{" "}
+            <Link
+              className={linkClass}
+              href="mailto:courtney@patternprojector.com"
+            >
+              courtney@patternprojector.com
+            </Link>{" "}
+            or post in the{" "}
+            <Link
+              className={linkClass}
+              href="https://www.facebook.com/groups/ProjectorsForSewing"
+            >
+              Projectors for Sewing Facebook group
+            </Link>
+            .
+          </ModalText>
+
+          <ModalText>
+            Pattern Projector is free and open source, and always will be. If
+            it’s helped you and you’d like to chip in, you can:
           </ModalText>
           <ModalList>
             <li>
@@ -171,49 +146,6 @@ export default function MailModal({
               </Link>
             </li>
           </ModalList>
-
-          <ModalText>
-            <strong>Having trouble?</strong> If the new version isn’t working
-            quite right for you, you can:
-          </ModalText>
-          <ModalList>
-            <li>
-              Try the{" "}
-              <Link
-                className={linkClass}
-                href="https://beta.patternprojector.com"
-              >
-                beta site
-              </Link>{" "}
-              or the previous version at{" "}
-              <Link
-                className={linkClass}
-                href="https://old.patternprojector.com"
-              >
-                old.patternprojector.com
-              </Link>
-            </li>
-            <li>
-              Test a different browser—<strong>Chrome</strong>,{" "}
-              <strong>Edge</strong>, and <strong>Firefox</strong> are
-              recommended
-            </li>
-            <li>
-              Post in the{" "}
-              <Link
-                className={linkClass}
-                href="https://www.facebook.com/groups/ProjectorsForSewing"
-              >
-                Projectors for Sewing Facebook group
-              </Link>{" "}
-              so we can troubleshoot together!
-            </li>
-          </ModalList>
-
-          <ModalText>
-            Thank you so much for using Pattern Projector and for helping it
-            grow!
-          </ModalText>
         </ModalContent>
 
         <ModalActions>
