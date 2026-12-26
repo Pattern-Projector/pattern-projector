@@ -1,6 +1,4 @@
-**A quick note about what's next:** I've been working on a complete rewrite of PP since April. I was really inspired by some community work on PP and wanted to build those features in, but I kept fighting my poor architectural choices, so I decided to start fresh.
-
-It's in a private repo for now while I have fun rebuilding things and adding in a bunch of wishlist features, but it will be open source when it launches. In the meantime, I'm keeping this version stable with just bug fixes, so new feature PRs are on hold.
+**A quick note about what's next:** I've rewritten Pattern Projector from scratch, and the new open source version is ready for testing! You can find it at [Pattern-Projector/pattern-projector-app](https://github.com/Pattern-Projector/pattern-projector-app). I'm keeping this version stable with just bug fixes, so new feature PRs are on hold.
 
 # Welcome to Pattern Projector!
 
