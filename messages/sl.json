@@ -4,7 +4,7 @@
             "start": "Kliknite na \"Začni kalibrirati\"",
             "drag": "Povlecite oglišča mreže in jih poravnajte z vašo rezalno podlogo. Glejte na rezalno podlogo ter nastavite oglišča na vašem računalniku/tablici. Korigirajte pozicijo oglišč dokler se projicirana mreža ne prekriva s mrežo na vaši rezalni podlagi.",
             "title": "Kalibracija",
-            "fullscreen": "Aktiviraj celozaslonski prikaz s klikom na ikonco. ",
+            "fullscreen": "Aktiviraj celozaslonski prikaz s klikom na ikonco(ali dotikom)<fullscreenIcon></fullscreenIcon> v zgornjem levem kotu.",
             "size": "Ni vam potrebno kalibrirat z uporabo vaše celotne rezalne površine. Izberite največjo površino, ki jo lahko prekrijte z kalibracijsko mrežo ter vnesite ustrezno višino ter širino uporabljene mreže.",
             "project": "Ko je projicirana mreža poravnana s rezalno podlogo kliknite na \"Projiciraj\"."
         },
@@ -126,6 +126,16 @@
             "delete": {
                 "title": "Izbris črte",
                 "description": "Izbriše izbrano črto."
+            },
+            "length": {
+                "title": "Dolžina črte",
+                "description": "Prikaže dolžino izbranih črt (lila barve). Preostale črte so oranžne.",
+                "use": "Klikni na dolžino za vnos natančne meritve in spremembo velikosti črte. Uporabno za podaljševanje/krajšanje kosov šablon. Glej <lineToolVideoLink>ta video</lineToolVideoLink>, kot primer."
+            },
+            "angle": {
+                "title": "Kot črte",
+                "description": "Prikaže kot izbrane črte (lila barve). Preostale črte so oranžne.",
+                "use": "Vnesi točno kot za rotacijo črte in koda šablone. Uporabi <alignIcon></alignIcon> poravnaj v sredino za vklop rotacije za želeni kot."
             }
         },
         "faq": {
@@ -281,7 +291,9 @@
         "columnCount": "Stolpci",
         "rowCount": "Vrstice",
         "pageRange": "Strani za spajanje",
-        "zeros": "Vstavi 0-le za prazne strani. npr: 1-3,0,0,4"
+        "zeros": "Vstavi 0-le za prazne strani. npr: 1-3,0,0,4",
+        "topAlignment": "Poravnano zgoraj",
+        "bottomAlignment": "Poravnano spodaj"
     },
     "SaveMenu": {
         "encryptedPDF": "Ta PDF je šifriran. Vnesite geslo za izvoz v spojeni PDF.",
