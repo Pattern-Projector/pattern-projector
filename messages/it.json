@@ -275,7 +275,9 @@
         "horizontal": "Sovrapposizione Orizzontale",
         "vertical": "Sovrapposizione Verticale",
         "zeros": "Aggiungi degli 0 per le pagine vuote, es. 1-3,0,0,4",
-        "rowCount": "Righe"
+        "rowCount": "Righe",
+        "bottomAlignment": "Allinea sotto",
+        "topAlignment": "Allinea sopra"
     },
     "SaveMenu": {
         "save": "Esporta PDF",
