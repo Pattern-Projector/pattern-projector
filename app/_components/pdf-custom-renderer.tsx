@@ -173,23 +173,45 @@ export default function CustomRenderer() {
     renderHeight,
   ]);
 
+  const cssWidth = Math.floor(
+    viewport.width * PDF_TO_CSS_UNITS * userUnit * patternScale,
+  );
+  const cssHeight = Math.floor(
+    viewport.height * PDF_TO_CSS_UNITS * userUnit * patternScale,
+  );
+
+  // Large pages are drawn smaller than they are displayed (see getScale). On
+  // iOS, stretching them with width and height makes Safari repaint at the full
+  // displayed size on every rotation, which takes hundreds of MB. Scaling the
+  // canvas on its own layer reuses the pixels that are already drawn.
+  const scaleOnLayer =
+    isIOS() && (renderWidth < cssWidth || renderHeight < cssHeight);
+
   return (
-    <canvas
-      className={`${_className}__canvas`}
-      ref={canvasElement}
-      width={renderWidth}
-      height={renderHeight}
-      style={{
-        width:
-          Math.floor(
-            viewport.width * PDF_TO_CSS_UNITS * userUnit * patternScale,
-          ) + "px",
-        height:
-          Math.floor(
-            viewport.height * PDF_TO_CSS_UNITS * userUnit * patternScale,
-          ) + "px",
-      }}
-    />
+    <div style={{ width: `${cssWidth}px`, height: `${cssHeight}px` }}>
+      <canvas
+        className={`${_className}__canvas`}
+        ref={canvasElement}
+        width={renderWidth}
+        height={renderHeight}
+        style={
+          scaleOnLayer
+            ? {
+                display: "block",
+                width: `${renderWidth}px`,
+                height: `${renderHeight}px`,
+                transform: `scale(${cssWidth / renderWidth}, ${cssHeight / renderHeight})`,
+                transformOrigin: "0 0",
+                willChange: "transform",
+              }
+            : {
+                display: "block",
+                width: `${cssWidth}px`,
+                height: `${cssHeight}px`,
+              }
+        }
+      />
+    </div>
   );
 }
 
